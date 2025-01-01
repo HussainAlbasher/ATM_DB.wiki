@@ -1,133 +1,133 @@
-# قاعدة بيانات ATM_DB
+# ATM_DB Database
 
-## نظرة عامة
-تم تصميم قاعدة البيانات `ATM_DB` لإدارة العمليات المصرفية المرتبطة بأجهزة الصراف الآلي (ATM).  
-تتضمن القاعدة معلومات عن البنوك، الآلات، العملاء، الحسابات، والمعاملات.  
-يوفر هذا التوثيق شرحًا تفصيليًا لكل جدول في قاعدة البيانات مع العلاقات بين الجداول.
-
----
-
-## الجداول
-
-### 1. **البنوك (Banks)**
-يخزن هذا الجدول بيانات البنوك المرتبطة بنظام الـ ATM.
-
-| اسم العمود         | نوع البيانات       | القيود                  | الوصف                       |
-|--------------------|-------------------|-------------------------|-----------------------------|
-| `Bank_ID`         | `int`            | مفتاح أساسي، ترقيم تلقائي | معرف فريد للبنك             |
-| `Bank_Name`       | `nvarchar(50)`   | فريد، غير فارغ          | اسم البنك                   |
-| `Bank_Address`    | `nvarchar(50)`   | يمكن أن يكون فارغًا     | عنوان البنك                 |
-| `Bank_Contact`    | `nvarchar(20)`   | يمكن أن يكون فارغًا     | بيانات الاتصال بالبنك        |
+## Overview
+The `ATM_DB` database is designed to manage banking operations related to ATM (Automated Teller Machine) systems.  
+It includes information about banks, machines, customers, accounts, and transactions.  
+This database was designed and implemented by **Hussein Al-Bashir** using best practices in database design.  
 
 ---
 
-### 2. **الآلات (Machines)**
-يمثل هذا الجدول أجهزة الصراف الآلي المرتبطة بالبنوك.
+## Tables
 
-| اسم العمود         | نوع البيانات       | القيود                      | الوصف                           |
-|--------------------|-------------------|-----------------------------|---------------------------------|
-| `Machine_ID`      | `int`            | مفتاح أساسي، ترقيم تلقائي   | معرف فريد للجهاز              |
-| `Machine_Name`    | `nvarchar(50)`   | فريد، غير فارغ              | اسم الجهاز                     |
-| `Machine_Address` | `nvarchar(50)`   | يمكن أن يكون فارغًا         | عنوان الجهاز                   |
-| `Machine_ManufDate`| `Date`           | يمكن أن يكون فارغًا         | تاريخ تصنيع الجهاز             |
-| `Bank_ID_F`       | `int`            | مفتاح أجنبي (`Banks.Bank_ID`)| مرجع للبنك المرتبط بالجهاز     |
+### 1. **Banks**
+This table stores data about the banks associated with the ATM system.
 
----
-
-### 3. **العملاء (Customers)**
-يخزن هذا الجدول معلومات العملاء.
-
-| اسم العمود         | نوع البيانات       | القيود                      | الوصف                           |
-|--------------------|-------------------|-----------------------------|---------------------------------|
-| `Cust_ID`         | `int`            | مفتاح أساسي، ترقيم تلقائي   | معرف فريد للعميل              |
-| `Cust_Name`       | `nvarchar(50)`   | فريد، غير فارغ              | اسم العميل                    |
-| `Cust_Address`    | `nvarchar(50)`   | يمكن أن يكون فارغًا         | عنوان العميل                  |
-| `Cust_Contact`    | `nvarchar(30)`   | يمكن أن يكون فارغًا         | بيانات الاتصال بالعميل         |
+| Column Name        | Data Type         | Constraints               | Description                   |
+|--------------------|-------------------|---------------------------|-------------------------------|
+| `Bank_ID`          | `int`            | Primary Key, Auto Increment | Unique identifier for the bank |
+| `Bank_Name`        | `nvarchar(50)`   | Unique, Not Null          | Name of the bank              |
+| `Bank_Address`     | `nvarchar(50)`   | Nullable                  | Address of the bank           |
+| `Bank_Contact`     | `nvarchar(20)`   | Nullable                  | Contact details of the bank   |
 
 ---
 
-### 4. **الحسابات (Accounts)**
-يحتوي هذا الجدول على معلومات الحسابات المرتبطة بالعملاء والبنوك.
+### 2. **Machines**
+This table represents ATM machines associated with banks.
 
-| اسم العمود         | نوع البيانات       | القيود                      | الوصف                           |
-|--------------------|-------------------|-----------------------------|---------------------------------|
-| `Account_ID`      | `int`            | مفتاح أساسي، ترقيم تلقائي   | معرف فريد للحساب               |
-| `Account_Number`  | `nvarchar(50)`   | فريد، غير فارغ              | رقم الحساب                     |
-| `Account_Type`    | `nvarchar(10)`   | غير فارغ                    | نوع الحساب (مدخرات/جارٍ)       |
-| `Bank_ID_F`       | `int`            | مفتاح أجنبي (`Banks.Bank_ID`)| مرجع للبنك                     |
-| `Customer_ID_F`   | `int`            | مفتاح أجنبي (`Customers.Cust_ID`)| مرجع للعميل                |
-
----
-
-### 5. **المعاملات (Transactions)**
-يسجل هذا الجدول جميع المعاملات التي تتم عبر النظام.
-
-| اسم العمود         | نوع البيانات       | القيود                      | الوصف                           |
-|--------------------|-------------------|-----------------------------|---------------------------------|
-| `Tran_ID`         | `int`            | مفتاح أساسي، ترقيم تلقائي   | معرف فريد للمعاملة            |
-| `Tran_Type`       | `bit`            | غير فارغ                    | نوع المعاملة (1=إيداع، 0=سحب)  |
-| `Tran_Amount`     | `decimal`        | غير فارغ                    | مبلغ المعاملة                 |
-| `Tran_Date`       | `Date`           | يمكن أن يكون فارغًا         | تاريخ المعاملة                |
-| `Machine_ID_F`    | `int`            | مفتاح أجنبي (`Machines.Machine_ID`)| مرجع للجهاز                |
-| `Account_ID_F`    | `int`            | مفتاح أجنبي (`Accounts.Account_ID`)| مرجع للحساب                |
+| Column Name        | Data Type         | Constraints                   | Description                       |
+|--------------------|-------------------|-------------------------------|-----------------------------------|
+| `Machine_ID`       | `int`            | Primary Key, Auto Increment   | Unique identifier for the machine |
+| `Machine_Name`     | `nvarchar(50)`   | Unique, Not Null              | Name of the machine               |
+| `Machine_Address`  | `nvarchar(50)`   | Nullable                      | Address of the machine            |
+| `Machine_ManufDate`| `Date`           | Nullable                      | Manufacturing date of the machine |
+| `Bank_ID_F`        | `int`            | Foreign Key (`Banks.Bank_ID`) | Reference to the associated bank  |
 
 ---
 
-## العلاقات بين الجداول
-- **Banks → Machines:** علاقة واحد إلى متعدد.
-- **Banks → Accounts:** علاقة واحد إلى متعدد.
-- **Customers → Accounts:** علاقة واحد إلى متعدد.
-- **Machines → Transactions:** علاقة واحد إلى متعدد.
-- **Accounts → Transactions:** علاقة واحد إلى متعدد.
+### 3. **Customers**
+This table stores information about customers.
+
+| Column Name        | Data Type         | Constraints                   | Description                       |
+|--------------------|-------------------|-------------------------------|-----------------------------------|
+| `Cust_ID`          | `int`            | Primary Key, Auto Increment   | Unique identifier for the customer |
+| `Cust_Name`        | `nvarchar(50)`   | Unique, Not Null              | Name of the customer              |
+| `Cust_Address`     | `nvarchar(50)`   | Nullable                      | Address of the customer           |
+| `Cust_Contact`     | `nvarchar(30)`   | Nullable                      | Contact details of the customer   |
 
 ---
 
-## كود إنشاء قاعدة البيانات
+### 4. **Accounts**
+This table contains information about accounts linked to customers and banks.
+
+| Column Name        | Data Type         | Constraints                   | Description                       |
+|--------------------|-------------------|-------------------------------|-----------------------------------|
+| `Account_ID`       | `int`            | Primary Key, Auto Increment   | Unique identifier for the account |
+| `Account_Number`   | `nvarchar(50)`   | Unique, Not Null              | Account number                    |
+| `Account_Type`     | `nvarchar(10)`   | Not Null                      | Type of account (e.g., Savings, Checking) |
+| `Bank_ID_F`        | `int`            | Foreign Key (`Banks.Bank_ID`) | Reference to the associated bank  |
+| `Customer_ID_F`    | `int`            | Foreign Key (`Customers.Cust_ID`) | Reference to the associated customer |
+
+---
+
+### 5. **Transactions**
+This table records all transactions performed through the system.
+
+| Column Name        | Data Type         | Constraints                   | Description                       |
+|--------------------|-------------------|-------------------------------|-----------------------------------|
+| `Tran_ID`          | `int`            | Primary Key, Auto Increment   | Unique identifier for the transaction |
+| `Tran_Type`        | `bit`            | Not Null                      | Transaction type (1 = Deposit, 0 = Withdrawal) |
+| `Tran_Amount`      | `decimal`        | Not Null                      | Amount of the transaction         |
+| `Tran_Date`        | `Date`           | Nullable                      | Date of the transaction           |
+| `Machine_ID_F`     | `int`            | Foreign Key (`Machines.Machine_ID`) | Reference to the associated machine |
+| `Account_ID_F`     | `int`            | Foreign Key (`Accounts.Account_ID`) | Reference to the associated account |
+
+---
+
+## Relationships Between Tables
+- **Banks → Machines:** One-to-Many relationship.
+- **Banks → Accounts:** One-to-Many relationship.
+- **Customers → Accounts:** One-to-Many relationship.
+- **Machines → Transactions:** One-to-Many relationship.
+- **Accounts → Transactions:** One-to-Many relationship.
+
+---
+
+## SQL Script
 
 ```sql
-use ATM_DB ;
-Go 
+USE ATM_DB;
+GO
 
-Create Table Banks(
-	Bank_ID int identity (1,1) primary key ,
-	Bank_Name nvarchar(50) not null unique ,
-	Bank_Address nvarchar(50) null ,
-	Bank_Contact nvarchar (20) null 
+CREATE TABLE Banks (
+    Bank_ID INT IDENTITY(1,1) PRIMARY KEY,
+    Bank_Name NVARCHAR(50) NOT NULL UNIQUE,
+    Bank_Address NVARCHAR(50) NULL,
+    Bank_Contact NVARCHAR(20) NULL
 );
 
-Create Table Machines (
-	Machine_ID int identity(1,1) primary key ,
-	Machine_Name nvarchar(50) not null unique ,
-	Machine_Address nvarchar(50) null ,
-	Machine_ManufDate Date null ,
-	Bank_ID_F int ,
-	foreign key (Bank_ID_F) references Banks(Bank_ID)
+CREATE TABLE Machines (
+    Machine_ID INT IDENTITY(1,1) PRIMARY KEY,
+    Machine_Name NVARCHAR(50) NOT NULL UNIQUE,
+    Machine_Address NVARCHAR(50) NULL,
+    Machine_ManufDate DATE NULL,
+    Bank_ID_F INT,
+    FOREIGN KEY (Bank_ID_F) REFERENCES Banks(Bank_ID)
 );
 
-Create Table Customers (
-	Cust_ID int identity (1,1) primary key , 
-	Cust_Name nvarchar (50) not null unique , 
-	Cust_Address nvarchar (50) null , 
-	Cust_Contact nvarchar (30) null , 
+CREATE TABLE Customers (
+    Cust_ID INT IDENTITY(1,1) PRIMARY KEY,
+    Cust_Name NVARCHAR(50) NOT NULL UNIQUE,
+    Cust_Address NVARCHAR(50) NULL,
+    Cust_Contact NVARCHAR(30) NULL
 );
 
-Create Table Accounts (
-	Account_ID int identity (1,1) primary key ,
-	Account_Number nvarchar (50) not null unique ,
-	Account_Type nvarchar (10) not null ,
-	Bank_ID_F int ,
-	Customer_ID_F int ,
-	foreign key (Bank_ID_F) references Banks(Bank_ID) ,
-	foreign key (Customer_ID_F) references Customers(Cust_ID) 
+CREATE TABLE Accounts (
+    Account_ID INT IDENTITY(1,1) PRIMARY KEY,
+    Account_Number NVARCHAR(50) NOT NULL UNIQUE,
+    Account_Type NVARCHAR(10) NOT NULL,
+    Bank_ID_F INT,
+    Customer_ID_F INT,
+    FOREIGN KEY (Bank_ID_F) REFERENCES Banks(Bank_ID),
+    FOREIGN KEY (Customer_ID_F) REFERENCES Customers(Cust_ID)
 );
 
-Create Table Transactions (
-	Tran_ID int identity (1,1) primary key , 
-	Tran_Type bit not null, 
-	Tran_Amount decimal not null,
-	Tran_Date Date ,
-	Machine_ID_F int , 
-	Account_ID_F int , 
-	foreign key (Machine_ID_F) references Machines(Machine_ID) ,
-	foreign key (Account_ID_F) references Accounts (Account_ID)
+CREATE TABLE Transactions (
+    Tran_ID INT IDENTITY(1,1) PRIMARY KEY,
+    Tran_Type BIT NOT NULL,
+    Tran_Amount DECIMAL NOT NULL,
+    Tran_Date DATE NULL,
+    Machine_ID_F INT,
+    Account_ID_F INT,
+    FOREIGN KEY (Machine_ID_F) REFERENCES Machines(Machine_ID),
+    FOREIGN KEY (Account_ID_F) REFERENCES Accounts(Account_ID)
 );
