@@ -4,6 +4,7 @@
 The `ATM_DB` database is designed to manage banking operations related to ATM (Automated Teller Machine) systems.  
 It includes information about banks, machines, customers, accounts, and transactions.  
 This database was designed and implemented by **Hussain Albasher** using best practices in database design.  
+## ERD
 ![ERD](https://github.com/HussainAlbasher/ATM_DB/blob/main/Screenshot%202025-01-01%20103235.png)
 
 ---
